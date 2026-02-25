@@ -1,9 +1,10 @@
 import * as React from "react";
 
 import { cn } from "@/lib/utils";
-import { typeColors, type PokemonType } from "@/assets/constants";
+import { typeColors } from "@/lib/constants";
+import type { PokemonColorsType } from "@/lib/types";
 
-function setBgColor(types: PokemonType[]) {
+function setBgColor(types: PokemonColorsType[]) {
   if (types.length === 1) {
     return {
       backgroundColor: typeColors[types[0]],
@@ -23,7 +24,7 @@ function Card({
   className,
   types,
   ...props
-}: React.ComponentProps<"div"> & { types: PokemonType[] }) {
+}: React.ComponentProps<"div"> & { types: PokemonColorsType[] }) {
   const style = setBgColor(types);
   return (
     <div

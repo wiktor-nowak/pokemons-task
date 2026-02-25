@@ -1,15 +1,14 @@
 import { useQuery } from "@tanstack/react-query";
-import { getPokemon, getPokemons } from "./api";
-import type { PokemonInstanceType } from "@/assets/constants";
+import { getPokemon, getPokemons, getTypes } from "./api";
+// import { useRef } from "react";
+import { useEffect, useState } from "react";
+import type { FiltersType, PokemonInstanceType } from "./types";
 
-export const usePokemons = () => {
+export const usePokemons = (filters: FiltersType) => {
   return useQuery({
-    queryKey: ["pokemons"],
+    queryKey: ["pokemons", filters],
     queryFn: async () => {
-      const pokemons = await getPokemons()
-        .then((data) => data.json())
-        .then((data) => data.results);
-      return pokemons;
+      return await getPokemons(filters);
     },
   });
 };
@@ -40,3 +39,35 @@ export const usePokemon = (url: string) => {
     },
   });
 };
+
+export const useTypes = () => {
+  return useQuery({
+    queryKey: ["types"],
+    queryFn: async () => {
+      return await getTypes()
+        .then((data) => data.json())
+        .then((data) => data.results);
+    },
+  });
+};
+
+export const usePokemonsPerType = () => {
+  return useQuery({
+    queryKey: ["pokemons", "type"],
+  });
+};
+
+// useDebounce
+export function useDebounceSearch(value: string): string {
+  const [debounced, setDebounced] = useState(value);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setDebounced(value);
+    }, 400);
+
+    return () => clearTimeout(timer);
+  }, [value]);
+
+  return debounced;
+}

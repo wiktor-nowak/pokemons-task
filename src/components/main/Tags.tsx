@@ -1,36 +1,26 @@
-import { POKEMON_TYPES } from "@/assets/constants";
-import { useEffect, useState } from "react";
-import { ToggleGroup, ToggleGroupItem } from "../ui/toggle-group";
+import { useEffect } from "react";
+import { ToggleGroupItem } from "../ui/toggle-group";
+import { useTypes } from "@/lib/hooks";
 
 function Tags() {
-  const [selected, setSelected] = useState<string[]>([]);
+  const { data: types, isLoading, isError } = useTypes();
 
   useEffect(() => {
-    console.log(selected);
-  }, [selected]);
+    console.log(types);
+  }, [types]);
 
   return (
-    <>
-      <ToggleGroup
-        className="flex flex-wrap gap-3 w-full px-12 justify-center"
-        type="multiple"
-        value={selected}
-        onValueChange={setSelected}
-        spacing={2}
-        variant="outline"
-        size="sm"
+    !isLoading &&
+    !isError &&
+    types.map((type: { name: string }) => (
+      <ToggleGroupItem
+        key={type.name}
+        aria-label={`Pokemon type ${type.name}`}
+        value={type.name}
       >
-        {POKEMON_TYPES.map((type) => (
-          <ToggleGroupItem
-            key={type}
-            aria-label={`Pokemon type ${type}`}
-            value={type}
-          >
-            {type}
-          </ToggleGroupItem>
-        ))}
-      </ToggleGroup>
-    </>
+        {type.name}
+      </ToggleGroupItem>
+    ))
   );
 }
 

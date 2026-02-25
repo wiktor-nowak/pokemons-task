@@ -22,21 +22,23 @@ function Pokemon({ url }: { url: string }) {
     pokemon && (
       <Card
         types={pokemon.types}
-        className="mx-auto w-full max-w-sm"
+        className="mx-auto w-full max-w-sm p-6"
         key={pokemon.name}
       >
-        <CardHeader>
-          <img src={pokemon.img} alt={`Pokemon ${pokemon.name} image.`} />
-          <CardTitle>{pokemon.name}</CardTitle>
-          <CardDescription>{formatNumber(pokemon.id)}</CardDescription>
-        </CardHeader>
-        <CardContent>
-          {pokemon.types.map((type: string) => (
-            <Badge variant="outline" key={type}>
-              {type}
-            </Badge>
-          ))}
-        </CardContent>
+        <div className="bg-gray-900/50 w-full h-full pb-4 py-2 rounded-md">
+          <CardHeader>
+            <img src={pokemon.img} alt={`Pokemon ${pokemon.name} image.`} />
+            <CardTitle>{pokemon.name}</CardTitle>
+            <CardDescription>{formatNumber(pokemon.id)}</CardDescription>
+          </CardHeader>
+          <CardContent>
+            {pokemon.types.map((type: string) => (
+              <Badge variant="outline" key={type}>
+                {type}
+              </Badge>
+            ))}
+          </CardContent>
+        </div>
       </Card>
     )
   );
